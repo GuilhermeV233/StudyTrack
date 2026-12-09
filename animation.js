@@ -1,3 +1,5 @@
+lucide.createIcons()
+
 const mensagem = "Seu espaço para aprender, organizar ideias e acompanhar sua evolução."
 
 let i = 0;
