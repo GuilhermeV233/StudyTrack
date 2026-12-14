@@ -14,3 +14,23 @@ function escrever() {
 }
 
 escrever();
+
+const root = document.documentElement;
+const toggleBtn = document.getElementById("theme-toggle");
+
+function applyTheme(isDark) {
+  root.classList.toggle("dark", isDark);
+  toggleBtn.textContent = isDark ? "Modo claro" : "Modo escuro";
+}
+
+const savedTheme = localStorage.getItem("theme");
+const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+const initialDark = savedTheme ? savedTheme === "dark" : prefersDark;
+
+applyTheme(initialDark);
+
+toggleBtn.addEventListener("click", () => {
+  const nextIsDark = !root.classList.contains("dark");
+  localStorage.setItem("theme", nextIsDark ? "dark" : "light");
+  applyTheme(nextIsDark);
+});

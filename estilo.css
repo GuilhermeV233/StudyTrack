@@ -1,3 +1,53 @@
+:root {
+  --bg: #ffffff;
+  --text: #18181b;
+  --card: #f4f4f5;
+  --border: #e4e4e7;
+  --hover: #e4e4e7;
+  color-scheme: light;
+}
+
+html.dark {
+  --bg: #09090b;
+  --text: #fafafa;
+  --card: #18181b;
+  --border: #27272a;
+  --hover: #27272a;
+  color-scheme: dark;
+}
+
+#theme-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background-color: var(--card);
+  color: var(--text);
+
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: background-color 0.2s ease, transform 0.15s ease, border-color 0.2s ease;
+}
+
+#theme-toggle:hover {
+  background-color: var(--hover);
+  transform: translateY(-1px);
+}
+
+#theme-toggle:active {
+  transform: scale(0.97);
+}
 .msg {
     font-family: 'Fredoka', sans-serif;
     margin-top: 50px;
